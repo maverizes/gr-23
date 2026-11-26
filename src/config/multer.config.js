@@ -5,6 +5,7 @@ const UPLOAD_DIR = "uploads";
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
+//MIMETYPES
 const MIME_TO_EXT = {
     "image/jpeg": ".jpg",
     "image/png": ".png",

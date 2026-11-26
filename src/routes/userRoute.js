@@ -1,6 +1,7 @@
 import { Router } from "express";
 import pool from "../db/db.js";
 import { authenticate, requireRole } from "../auth/middleware.js";
+import { upload } from "../config/multer.config.js";
 
 const router = Router();
 
@@ -53,8 +54,22 @@ router.post("/", authenticate, requireRole("admin"), async (req, res) => {
         console.error(err);
         res.status(500).json({ error: "Server error" });
     }
+});
 
 
+router.post("/upload", upload.single("avatar"), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ message: "Файл не загружен" });
+    }
+
+    res.json({
+        message: "Файл успешно загружен! 😎",
+        fileName: req.file.filename,
+        url: "/uploads/" + req.file.filename,
+        originalName: req.file.originalname,
+        mimetype: req.file.mimetype,
+        size: req.file.size + " bytes",
+    });
 });
 
 export default router;

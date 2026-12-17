@@ -1,5 +1,8 @@
 export const config = () => ({
     port: Number(process.env.PORT),
+    jwt: {
+        secret: process.env.JWT_SECRET,
+    },
     database: {
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),

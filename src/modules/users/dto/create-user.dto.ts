@@ -1,1 +1,14 @@
-export class CreateUserDto {}
+import { Transform } from 'class-transformer';
+import { IsEmail, IsString, Length } from 'class-validator';
+
+export class CreateUserDto {
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toLowerCase() : value,
+  )
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  @Length(8, 128)
+  password: string;
+}

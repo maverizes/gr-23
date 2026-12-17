@@ -4,6 +4,7 @@ import { UsersModule } from './modules/users/users.module.js';
 import { ProductsModule } from './modules/products/products.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { config } from './config/config.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { CarsModule } from './modules/cars/cars.module.js';
 
 
@@ -22,7 +23,7 @@ import { CarsModule } from './modules/cars/cars.module.js';
       synchronize: true,
     }),
   }),
-    UsersModule, ProductsModule, CarsModule],
+    AuthModule, UsersModule, ProductsModule, CarsModule],
   controllers: [],
   providers: [],
 })
